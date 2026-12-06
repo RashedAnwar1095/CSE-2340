@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pine: #143D37;
+  --jade: #21736A;
+  --lagoon: #29827D;
+  --seafoam: #4AA294;
+  --verdigris: #5AB3AC;
+  --mint: #6ED5B6;
+  --sage: #C4DCAC;
+  --olive: #767459;
+  --ochre: #BF7E43;
+  --copper: #B86238;
+  --canvas: #081A17;
+  --abyss: #081A17;
+  --ink: #E6F2EA;
+  --glass: rgba(20, 61, 55, 0.62);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(110, 213, 182, 0.14), transparent 60%),
+    radial-gradient(50rem 28rem at -10% 10%, rgba(33, 115, 106, 0.28), transparent 60%),
+    var(--canvas);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+
+@property --holo-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.holo {
+  position: relative;
+  padding: 1px;
+  border-radius: 1rem;
+  background: conic-gradient(from var(--holo-angle), #6ED5B6, #C4DCAC, #5AB3AC, #BF7E43, #B86238, #6ED5B6);
+  animation: holo-spin 9s linear infinite;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.holo-inner {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(1rem - 1px);
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.holo-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(46rem circle at var(--mx) var(--my), rgba(110, 213, 182, 0.14), rgba(90, 179, 172, 0.09) 30%, rgba(196, 220, 172, 0.05) 55%, rgba(191, 126, 67, 0.03) 70%, transparent 88%);
+}
+
+.holo:hover .holo-inner::after {
+  opacity: 1;
+}
+
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.sheen:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.7s ease;
+}
+
+.nav-active {
+  box-shadow: inset 0 0 0 1px var(--seafoam), 0 0 14px rgba(110, 213, 182, 0.35);
+  background: linear-gradient(120deg, rgba(110, 213, 182, 0.22), rgba(196, 220, 172, 0.16), rgba(90, 179, 172, 0.22));
+  color: var(--ink);
+}
+
+@keyframes holo-spin {
+  to {
+    --holo-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo {
+    animation: none;
+  }
+  .sheen:hover::after {
+    transition: none;
+  }
+}
+
+.holo {
+  transition: box-shadow 0.35s ease;
+}
+
+.holo:hover {
+  box-shadow: 0 0 22px rgba(110, 213, 182, 0.22), 0 0 56px rgba(90, 179, 172, 0.14), 0 0 90px rgba(191, 126, 67, 0.08);
+}
+
+.neon-text {
+  text-shadow: 0 0 8px rgba(110, 213, 182, 0.65), 0 0 22px rgba(110, 213, 182, 0.35);
+}
+
+.neon-text-amber {
+  text-shadow: 0 0 8px rgba(191, 126, 67, 0.65), 0 0 22px rgba(184, 98, 56, 0.35);
+}
+
+.neon-mint {
+  box-shadow: 0 0 0 1px rgba(110, 213, 182, 0.55), 0 0 12px rgba(110, 213, 182, 0.45), 0 0 30px rgba(110, 213, 182, 0.2);
+}
+
+.neon-pulse {
+  animation: neon-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(110, 213, 182, 0.45), 0 0 8px rgba(110, 213, 182, 0.3), 0 0 20px rgba(110, 213, 182, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(110, 213, 182, 0.8), 0 0 16px rgba(110, 213, 182, 0.6), 0 0 38px rgba(110, 213, 182, 0.28);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-pulse {
+    animation: none;
+  }
+}
