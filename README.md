@@ -20,3 +20,11 @@
 #mini-project 3-4 live website: https://rashedanwar1095.github.io/CSE-2340/GameVault/
 
 #mini-project 3-4 source code: https://github.com/RashedAnwar1095/CSE-2340/tree/main/GameVault
+
+*******
+
+#Mini Project 5-6: campus-workspace
+
+#mini-project 5-6 live website: https://campus-workspace.vercel.app/
+
+#mini-project 5-6 source code: https://github.com/RashedAnwar1095/CSE-2340/tree/main/campus-workspace
