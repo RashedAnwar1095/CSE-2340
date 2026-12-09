@@ -14,7 +14,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
-  const [, setVersion] = useState(0)
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     if (!auth) {
@@ -67,7 +67,7 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({ user, authLoading, register, login, logout, resendVerification, refreshUser }),
-    [user, authLoading, register, login, logout, resendVerification, refreshUser]
+    [user, version, authLoading, register, login, logout, resendVerification, refreshUser]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -1,3 +1,5 @@
+import { kindOf } from './noteKinds.js'
+
 export function toDate(value) {
   if (!value) return new Date()
   if (typeof value.toDate === 'function') return value.toDate()
@@ -19,10 +21,11 @@ export function inRange(note, range) {
   return now.getTime() - created.getTime() <= 7 * DAY
 }
 
-export function filterNotes(notes, term, range) {
+export function filterNotes(notes, term, range, kind = 'all') {
   const needle = term.trim().toLowerCase()
   return notes
     .filter((note) => inRange(note, range))
+    .filter((note) => kind === 'all' || kindOf(note) === kind)
     .filter((note) => !needle || note.title.toLowerCase().includes(needle) || note.content.toLowerCase().includes(needle))
 }
 

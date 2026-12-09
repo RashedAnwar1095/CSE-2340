@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BarChart3, FileSearch, Lock, MailCheck, PenLine, ShieldCheck, Smartphone, UserPlus } from 'lucide-react'
+import { BarChart3, Code2, FileSearch, Link2, Lock, MailCheck, PenLine, ShieldCheck, Smartphone, UserPlus } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { Button } from '../components/ui/button.jsx'
 import { Badge } from '../components/ui/badge.jsx'
@@ -13,6 +13,8 @@ const steps = [
 
 const features = [
   { icon: Lock, title: 'Private by rule, not by promise', text: 'The database itself refuses to hand a note to anyone but the person who wrote it.' },
+  { icon: Code2, title: 'A vault for code snippets', text: 'Save a snippet with its language, read it in monospace and copy it in one click.' },
+  { icon: Link2, title: 'A shelf for useful links', text: 'Keep articles, tutorials and references with a line on why they matter.' },
   { icon: FileSearch, title: 'Search that reads your notes', text: 'Look through titles and full text at once, then narrow to today or the past week.' },
   { icon: BarChart3, title: 'A dashboard that counts for you', text: 'Total words, average length and reading time update as your notebook grows.' },
   { icon: Smartphone, title: 'Comfortable on any screen', text: 'Capture a thought on your phone in the corridor, tidy it up on a laptop later.' },

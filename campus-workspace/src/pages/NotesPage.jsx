@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FilterX, NotebookPen, Plus, SearchX } from 'lucide-react'
+import { Code2, FilterX, Link2, NotebookPen, Plus, SearchX } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { createNote, deleteNote, subscribeToNotes, updateNote } from '../lib/notesService.js'
 import { filterNotes, sortNotes } from '../lib/noteAnalytics.js'
@@ -26,6 +26,8 @@ export default function NotesPage() {
   const [search, setSearch] = useState('')
   const [debounced, setDebounced] = useState('')
   const [range, setRange] = useState('all')
+  const [kind, setKind] = useState('all')
+  const [createKind, setCreateKind] = useState('note')
   const [sort, setSort] = useState('newest')
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState(null)
@@ -71,17 +73,19 @@ export default function NotesPage() {
     }
   }, [user.uid, attempt])
 
-  const visible = useMemo(() => sortNotes(filterNotes(notes, debounced, range), sort), [notes, debounced, range, sort])
-  const activeFilters = (debounced.trim() ? 1 : 0) + (range !== 'all' ? 1 : 0)
+  const visible = useMemo(() => sortNotes(filterNotes(notes, debounced, range, kind), sort), [notes, debounced, range, kind, sort])
+  const activeFilters = (debounced.trim() ? 1 : 0) + (range !== 'all' ? 1 : 0) + (kind !== 'all' ? 1 : 0)
 
   const resetFilters = useCallback(() => {
     setSearch('')
     setDebounced('')
     setRange('all')
+    setKind('all')
     setSort('newest')
   }, [])
 
-  const openCreate = () => {
+  const openCreate = (type = 'note') => {
+    setCreateKind(type)
     setEditing(null)
     setSaveError('')
     setFormOpen(true)
@@ -129,7 +133,7 @@ export default function NotesPage() {
   if (loading) {
     body = <NotesSkeletonGrid />
   } else if (notes.length === 0) {
-    body = <EmptyState icon={NotebookPen} title="No notes yet" description="Capture a lecture, an idea or a to-do. It stays private to you." actionLabel="Create Note" onAction={openCreate} />
+    body = <EmptyState icon={NotebookPen} title="No notes yet" description="Capture a lecture, an idea or a to-do. It stays private to you." actionLabel="Create Note" onAction={() => openCreate('note')} />
   } else if (visible.length === 0) {
     body = <EmptyState icon={SearchX} title="No notes match" description="Nothing fits your current search and filters." actionLabel="Reset Filters" onAction={resetFilters} />
   } else {
@@ -155,7 +159,15 @@ export default function NotesPage() {
                 Reset
               </Button>
             )}
-            <Button onClick={openCreate}>
+            <Button variant="outline" onClick={() => openCreate('resource')}>
+              <Link2 className="h-4 w-4" />
+              Save link
+            </Button>
+            <Button variant="outline" onClick={() => openCreate('code')}>
+              <Code2 className="h-4 w-4" />
+              Save code
+            </Button>
+            <Button onClick={() => openCreate('note')}>
               <Plus className="h-4 w-4" />
               New note
             </Button>
@@ -165,19 +177,20 @@ export default function NotesPage() {
       <div className="mb-6">
         <ErrorAlert message={loadError && loadError.message} onRetry={loadError && loadError.retryable ? () => setAttempt((a) => a + 1) : undefined} />
       </div>
-      <NoteToolbar search={search} onSearchChange={setSearch} range={range} onRangeChange={setRange} sort={sort} onSortChange={setSort} activeFilters={activeFilters} resultCount={visible.length} />
+      <NoteToolbar search={search} onSearchChange={setSearch} range={range} onRangeChange={setRange} kind={kind} onKindChange={setKind} sort={sort} onSortChange={setSort} activeFilters={activeFilters} resultCount={visible.length} />
       {body}
 
       <Dialog open={formOpen} onOpenChange={(next) => !saving && setFormOpen(next)}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>{editing ? 'Edit note' : 'New note'}</DialogTitle>
-            <DialogDescription>{editing ? 'Update the title or content.' : 'Give it a title and write your note.'}</DialogDescription>
+            <DialogTitle>{editing ? 'Edit entry' : 'New entry'}</DialogTitle>
+            <DialogDescription>{editing ? 'Update the title or content.' : 'Choose a type, give it a title and save it.'}</DialogDescription>
           </DialogHeader>
           <NoteForm
-            key={editing ? editing.id : 'new'}
+            key={editing ? editing.id : `new-${createKind}`}
             initialTitle={editing ? editing.title : ''}
             initialContent={editing ? editing.content : ''}
+            initialKind={createKind}
             submitLabel={editing ? 'Save changes' : 'Save note'}
             submitting={saving}
             error={saveError}
