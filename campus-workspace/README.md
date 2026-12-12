@@ -2,6 +2,8 @@
 
 A React single page application for the Department of Computer Science and Engineering (CSE-2340). Students sign in with a verified institutional `ac.bd` email and keep private notes in Cloud Firestore. It extends the earlier Secure Login Portal and Notes project.
 
+**Live site:** [https://campus-workspace.vercel.app/](https://campus-workspace.vercel.app/)
+
 ## Features
 
 - Landing page, login, registration, dashboard, notes and 404 routes
@@ -70,5 +72,7 @@ Build with `npm run build`; output goes to `dist`.
 
 - Vercel: import the repository, add the six `VITE_FIREBASE_*` variables, deploy. `vercel.json` rewrites all routes to `index.html`.
 - Netlify: build command `npm run build`, publish directory `dist`, add the variables. `public/_redirects` handles SPA routing.
+
+The deployed version is hosted on Vercel at [https://campus-workspace.vercel.app/](https://campus-workspace.vercel.app/).
 
 After deploying, test registration, email verification, login, refresh on `/dashboard` and `/notes`, note CRUD and sign-out on the live URL.
