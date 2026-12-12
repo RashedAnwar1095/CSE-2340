@@ -10,7 +10,7 @@
 
 **AI tool used:** Claude (by Anthropic)
 
-## 1. Task understanding
+## 1. Task understanding 
 
 The department wants a small online workspace where students sign in with their university email and keep personal notes. I had to build it as a React single page app (MP5) and then connect it to Firebase so it is private and saves data (MP6).
 
@@ -70,25 +70,25 @@ I know I am responsible for understanding and explaining all of the submitted co
 
 I tested the app on the live deployed site.
 
-| What I tested                         | What should happen                                  | Result |
-| ------------------------------------- | --------------------------------------------------- | ------ |
-| Register with a non-`ac.bd` email     | Shows an error and does not create an account       | Pass   |
-| Register with an `ac.bd` email        | Account is created and a verification email arrives | Pass   |
-| Open `/dashboard` before verifying    | Shows the verification banner, not the dashboard    | Pass   |
-| Resend verification email             | Email arrives and the button waits 60 seconds       | Pass   |
-| Click "I've Verified" after verifying | Dashboard opens without refreshing the page         | Pass   |
-| Log in with a wrong password          | Shows a clear error message                         | Pass   |
-| Log in with the right details         | Goes to the dashboard                               | Pass   |
-| Refresh on `/dashboard` and `/notes`  | Stays signed in, no redirect to login               | Pass   |
-| Create a note                         | Note appears in the list                            | Pass   |
-| Edit a note                           | Changes are saved and shown                         | Pass   |
-| Delete a note                         | Asks for confirmation, then removes it              | Pass   |
-| Save a code snippet and a link        | Both show with the right layout                     | Pass   |
-| Search, sort and filter               | The list changes correctly, and Reset Filters works | Pass   |
-| Sign out, then open `/notes`          | Goes to the login page                              | Pass   |
-| Check two different accounts          | Each account sees only its own notes                | Pass   |
-| Open a wrong address like `/abc`      | Shows the 404 page                                  | Pass   |
-| Check on a phone-sized screen         | Layout fits and the mobile menu works               | Pass   |
+| What I tested | What should happen | Result |
+| --- | --- | --- |
+| Register with a non-`ac.bd` email | Shows an error and does not create an account | Pass |
+| Register with an `ac.bd` email | Account is created and a verification email arrives | Pass |
+| Open `/dashboard` before verifying | Shows the verification banner, not the dashboard | Pass |
+| Resend verification email | Email arrives and the button waits 60 seconds | Pass |
+| Click "I've Verified" after verifying | Dashboard opens without refreshing the page | Pass |
+| Log in with a wrong password | Shows a clear error message | Pass |
+| Log in with the right details | Goes to the dashboard | Pass |
+| Refresh on `/dashboard` and `/notes` | Stays signed in, no redirect to login | Pass |
+| Create a note | Note appears in the list | Pass |
+| Edit a note | Changes are saved and shown | Pass |
+| Delete a note | Asks for confirmation, then removes it | Pass |
+| Save a code snippet and a link | Both show with the right layout | Pass |
+| Search, sort and filter | The list changes correctly, and Reset Filters works | Pass |
+| Sign out, then open `/notes` | Goes to the login page | Pass |
+| Check two different accounts | Each account sees only its own notes | Pass |
+| Open a wrong address like `/abc` | Shows the 404 page | Pass |
+| Check on a phone-sized screen | Layout fits and the mobile menu works | Pass |
 
 I also ran `npm run build` and it finished without errors.
 
@@ -102,7 +102,7 @@ I also ran `npm run build` and it finished without errors.
 
 **The fix.** In `AuthContext.jsx` I added a small counter that goes up every time the user is refreshed, and I added it to the list of things the shared value depends on. Now the guard runs again and lets the verified user in straight away. The refresh function also asks Firebase for a fresh token, so the security rules see the verified email.
 
-**How to check it.** Register with a new `ac.bd` email, open the link in the email, go back and press the button. The dashboard should open without a browser refresh. [Write whether this worked when you tested it.]
+**How to check it.** Register with a new `ac.bd` email, open the link in the email, go back and press the button. The dashboard should open without a browser refresh.
 
 ## 6. Personal reflection
 
